@@ -1,0 +1,60 @@
+name: 质量文件需求登记（不要上传机密文件）
+description: 留下脱敏后的需求概况，用于确认范围与报价；请勿填写客户名称、个人信息或上传保密文件。
+title: "[质量文件需求] "
+labels: ["需求登记"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **请先阅读**：这里只收集文字概况，**不要**上传真实客户文件、客户名单、个人信息、图纸原件或雇主机密资料。所有真实数据和事实需由您企业提供并确认；本服务为个人文档整理辅助，不是认证/检测机构。
+  - type: input
+    id: industry
+    attributes:
+      label: 行业与产品
+      description: 一般性描述即可，不用写客户名
+      placeholder: 例如：汽车零部件 / 冲压支架
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: 发生了什么、目前做到哪一步
+      description: 现象、批次、数量、已采取措施等，只写不敏感的概况
+      placeholder: 例如：客户装配时发现孔位偏，已全检库存并停线；需要整理一份 8D 回复客户
+    validations:
+      required: true
+  - type: dropdown
+    id: deliverable
+    attributes:
+      label: 想要哪类交付物
+      options:
+        - 8D 报告标准版（199 元）
+        - 8D 报告高阶版（499 元起）
+        - 检验指导书 SIP（99 元起）
+        - 还不确定，想先确认范围
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: 期望完成时间
+      placeholder: 例如：3 个工作日内
+    validations:
+      required: true
+  - type: dropdown
+    id: budget
+    attributes:
+      label: 是否愿意接受对应验证价（验收满意后付款）
+      options:
+        - 可以接受，先确认范围
+        - 需要进一步讨论
+        - 暂不考虑付费，只想了解
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他补充（可选）
+      description: 请不要填写手机号、微信号、姓名、客户名或任何保密数据；沟通方式在您回复时再定
+    validations:
+      required: false

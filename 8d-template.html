@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8D 报告空白模板 · 可填写可打印</title>
+<style>
+  :root { --ink:#1d2328; --muted:#5b6670; --line:#c9d1d9; --accent:#0f5c8c; --bg:#f3f5f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .toolbar { position:sticky; top:0; z-index:9; display:flex; gap:10px; align-items:center; padding:10px 18px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .toolbar b { margin-right:auto; font-size:14px; }
+  .btn { border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; padding:7px 14px; font-size:13px; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--accent); }
+  .btn.danger { background:#fff; color:#a33; border-color:#d99; }
+  .page { max-width:1040px; margin:18px auto 60px; background:#fff; padding:34px 42px; border:1px solid var(--line); border-radius:6px; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+  h1 { font-size:24px; text-align:center; margin:0 0 4px; letter-spacing:2px; }
+  .sub { text-align:center; color:var(--muted); font-size:12px; margin-bottom:22px; }
+  .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--ink); border-bottom:0; font-size:12px; }
+  .meta div { border-right:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:5px 7px; }
+  .meta div:nth-child(4n) { border-right:0; }
+  .meta label { color:var(--muted); margin-right:4px; }
+  .sec { margin-top:20px; page-break-inside:avoid; }
+  .sec h2 { font-size:15px; margin:0 0 7px; padding:5px 9px; background:#eef3f7; border-left:4px solid var(--accent); }
+  .hint { color:var(--muted); font-size:11px; margin:0 0 6px; }
+  [contenteditable] { outline:none; }
+  [contenteditable]:focus { box-shadow:0 0 0 2px rgba(15,92,140,.22); border-radius:2px; }
+  .box { min-height:60px; border:1px solid var(--line); padding:8px 10px; white-space:pre-wrap; font-size:13px; }
+  .box.tall { min-height:110px; }
+  .box[data-empty="1"]::before { content:attr(data-ph); color:#aab3bb; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th,td { border:1px solid var(--line); padding:6px 7px; vertical-align:top; text-align:left; }
+  th { background:#f7f9fb; font-weight:600; }
+  td[contenteditable] { min-height:28px; }
+  .foot { margin-top:22px; color:var(--muted); font-size:11px; border-top:1px dashed var(--line); padding-top:10px; }
+  @media print {
+    body { background:#fff; }
+    .toolbar { display:none; }
+    .page { margin:0; padding:12mm 10mm; border:0; box-shadow:none; max-width:none; }
+    .sec { page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <b>8D 报告空白模板 · 本地填写，不上传任何数据</b>
+  <button class="btn" onclick="window.print()">打印 / 另存为 PDF</button>
+  <button class="btn ghost" onclick="exportText()">导出为纯文本</button>
+  <button class="btn danger" onclick="clearAll()">清空内容</button>
+</div>
+
+<div class="page">
+  <h1>8D 问题解决报告</h1>
+  <div class="sub">8 Disciplines Problem Solving Report · 可填写模板（本页完全在您的浏览器本地运行）</div>
+
+  <div class="meta">
+    <div><label>报告编号</label><span contenteditable data-k="no"></span></div>
+    <div><label>版本</label><span contenteditable data-k="ver">A0</span></div>
+    <div><label>编制人</label><span contenteditable data-k="author"></span></div>
+    <div><label>日期</label><span contenteditable data-k="date"></span></div>
+    <div><label>公司/团队</label><span contenteditable data-k="company"></span></div>
+    <div><label>客户</label><span contenteditable data-k="customer"></span></div>
+    <div><label>零件名称</label><span contenteditable data-k="part"></span></div>
+    <div><label>零件图号</label><span contenteditable data-k="partno"></span></div>
+  </div>
+
+  <div class="sec"><h2>D0 应急反应</h2><div class="hint">发生了什么事？立即采取了哪些临时措施保护客户？</div><div class="box" contenteditable data-k="d0" data-ph="填写：客诉现象、涉及批次/数量、立即围堵措施、客户沟通…"></div></div>
+
+  <div class="sec"><h2>D1 小组成员</h2>
+    <table><thead><tr><th style="width:22%">角色</th><th style="width:22%">部门</th><th style="width:28%">姓名</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td contenteditable>组长</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td contenteditable>成员</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td contenteditable>成员</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td contenteditable>成员</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec"><h2>D2 问题描述（5W2H）</h2><div class="box tall" contenteditable data-k="d2" data-ph="What / Where / When / Who / Why / How / How many；写明图纸要求、问题边界和数量…"></div></div>
+
+  <div class="sec"><h2>D3 临时围堵措施</h2>
+    <table><thead><tr><th style="width:40%">措施</th><th style="width:18%">范围/数量</th><th style="width:14%">负责人</th><th style="width:13%">完成时间</th><th>效果确认</th></tr></thead>
+    <tbody>
+      <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec"><h2>D4 根因分析（5Why + 鱼骨图要因）</h2><div class="hint">每条 Why 都要有证据；区分“直接原因”“根本原因”“流出原因”。</div><div class="box tall" contenteditable data-k="d4" data-ph="Why 1 → Why 2 → Why 3 → Why 4 → Why 5…&#10;人 / 机 / 料 / 法 / 环 / 测 要因确认：…"></div></div>
+
+  <div class="sec"><h2>D5 永久纠正措施</h2>
+    <table><thead><tr><th style="width:5%">#</th><th style="width:42%">措施</th><th style="width:15%">针对根因</th><th style="width:14%">负责人</th><th>计划完成</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td>2</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td>3</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      <tr><td>4</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sec"><h2>D6 纠正措施验证</h2><div class="box tall" contenteditable data-k="d6" data-ph="验证项目 / 方法 / 样本量与周期 / 结果与数据 / 判定…"></div></div>
+
+  <div class="sec"><h2>D7 预防再发生</h2><div class="box" contenteditable data-k="d7" data-ph="更新 PFMEA、控制计划、SOP、点检表、培训、横向展开…"></div></div>
+
+  <div class="sec"><h2>D8 团队认可与关闭</h2><div class="box" contenteditable data-k="d8" data-ph="团队确认、客户确认、经验教训、附件清单…"></div></div>
+
+  <div class="foot">本模板为个人服务者公开提供的空白模板；所有填写内容只保存在本机浏览器，不会上传到任何服务器。真实 8D 的数据、事实和责任由使用企业自行确认。</div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'qd-8d-template-v1';
+  var els = document.querySelectorAll('[contenteditable][data-k]');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) {}
+  els.forEach(function(el){
+    var k = el.dataset.k;
+    if (saved[k]) el.textContent = saved[k];
+    toggleEmpty(el);
+    el.addEventListener('input', function(){ toggleEmpty(el); save(); });
+  });
+  function toggleEmpty(el){
+    if (el.classList.contains('box')) el.dataset.empty = el.textContent.trim() ? '0' : '1';
+  }
+  function save(){
+    var o = {};
+    els.forEach(function(el){ o[el.dataset.k] = el.textContent; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {}
+  }
+  window.clearAll = function(){
+    if (!confirm('确定清空本机保存的模板内容？此操作不可恢复。')) return;
+    els.forEach(function(el){ if (el.dataset.k === 'ver') el.textContent = 'A0'; else el.textContent = ''; toggleEmpty(el); });
+    try { localStorage.removeItem(KEY); } catch(e) {}
+  };
+  window.exportText = function(){
+    var lines = ['8D 问题解决报告'];
+    document.querySelectorAll('.meta div').forEach(function(d){ lines.push(d.querySelector('label').textContent + '：' + (d.querySelector('span')?.textContent || '')); });
+    document.querySelectorAll('.sec').forEach(function(s){
+      lines.push('\n' + s.querySelector('h2').textContent);
+      if (s.querySelector('.box')) lines.push(s.querySelector('.box').textContent);
+      s.querySelectorAll('tbody tr').forEach(function(tr){ lines.push(Array.from(tr.children).map(function(c){ return c.textContent.trim(); }).join(' | ')); });
+    });
+    var blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '8D报告.txt'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  };
+})();
+</script>
+</body>
+</html>
